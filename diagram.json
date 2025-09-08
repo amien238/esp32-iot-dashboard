@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "author": "7C_Muhammad Hanif",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -297.3,
+      "left": 196.2,
+      "attrs": { "humidity": "66", "temperature": "45.5" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -111.25,
+      "left": 19.2,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -131.26,
+      "left": -172.57,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 70.4, "left": -316, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 200.3, "left": 201.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.3", "dht1:GND", "black", [ "h0" ] ],
+    [ "esp:GND.2", "dht1:VCC", "red", [ "h100.84", "v-163.2" ] ],
+    [ "esp:3V3", "r1:1", "green", [ "h-28.65", "v-67.2", "h-0.3", "v-67.2" ] ],
+    [ "esp:4", "dht1:SDA", "green", [ "h0" ] ],
+    [ "r1:2", "dht1:SDA", "green", [ "h152.4", "v-28.8" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-76.8", "h-76.65", "v230.4" ] ],
+    [ "oled1:GND", "esp:GND.2", "black", [ "v-86.4", "h249.6", "v240" ] ],
+    [ "oled1:SCL", "esp:22", "green", [ "v-76.8", "h105.9", "v172.8", "h144", "v76.8" ] ],
+    [ "oled1:SDA", "esp:21", "green", [ "v-67.2", "h86.47", "v172.8", "h144", "v96" ] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h19.2", "v-57.6" ] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [ "h19.2", "v57.2" ] ],
+    [ "ldr1:AO", "esp:34", "green", [ "h38.4", "v-48.7" ] ],
+    [ "ldr1:DO", "esp:32", "green", [ "h28.8", "v-29.4", "h115.05" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v19.2", "h47.2", "v-355.2", "h-334.4", "v96" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v19.2", "h-249.6", "v-134.4" ] ],
+    [ "pot1:SIG", "esp:35", "gold", [ "v28.8", "h-269.2", "v-220.8" ] ]
+  ],
+  "dependencies": {}
+}
